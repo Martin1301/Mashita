@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+
+<title>Una sorpresa para ti ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e9a0b8;
+    --rose: #c85f86;
+    --rose-dark: #a8436b;
+    --ink: #684353;
+    --cream: #fff9fb;
+    --line: #f0d2de;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+
+    background:
+        radial-gradient(circle at 10% 10%, #f8dce7 0, transparent 31%),
+        radial-gradient(circle at 90% 85%, #f9dce7 0, transparent 30%),
+        linear-gradient(135deg, #fff9fb, #fff0f5);
+
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+}
+
+main {
+    width: min(720px, 100%);
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.top {
+    text-align: center;
+    margin: 8px 0 22px;
+}
+
+.eyebrow {
+    font: 800 11px 'Manrope', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 7vw, 56px);
+    font-weight: 600;
+    margin: 10px 0 8px;
+    color: var(--rose-dark);
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 600;
+    margin: 10px 0 14px;
+    color: var(--rose-dark);
+}
+
+.sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #987887;
+}
+
+.panel {
+    background: #ffffffdf;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: clamp(22px, 5vw, 42px);
+    box-shadow: 0 18px 55px #a8436b18;
+    text-align: center;
+}
+
+.heart {
+    font-size: 34px;
+    color: var(--rose);
+}
+
+.muted {
+    font: 14px/1.7 'Manrope', sans-serif;
+    color: #987887;
+}
+
+input {
+    width: 100%;
+    max-width: 360px;
+    padding: 15px 17px;
+    border: 1px solid #edc5d4;
+    border-radius: 14px;
+    background: #fffafd;
+    font-size: 17px;
+    text-align: center;
+    color: var(--ink);
+    outline: none;
+    font-family: 'Manrope', sans-serif;
+}
+
+input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px #c85f8622;
+}
+
+button {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 25px;
+    background: var(--rose);
+    color: white;
+    font: 600 14px 'Manrope', sans-serif;
+    cursor: pointer;
+    margin: 12px 5px 0;
+    box-shadow: 0 7px 18px #c85f8630;
+    transition: .3s;
+}
+
+button:hover {
+    background: var(--rose-dark);
+    transform: translateY(-2px);
+}
+
+button.secondary {
+    background: #f8e5ec;
+    color: var(--rose-dark);
+    box-shadow: none;
+}
+
+.error {
+    min-height: 22px;
+    color: #b33d62;
+    font: 13px 'Manrope', sans-serif;
+    margin-top: 10px;
+}
+
+.count {
+    font: 700 clamp(28px, 8vw, 44px) 'Manrope', sans-serif;
+    color: var(--rose);
+    margin: 20px 0 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.date {
+    font: 13px 'Manrope', sans-serif;
+    color: #987887;
+}
+
+.progress {
+    height: 7px;
+    background: #f7e3eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 0 24px;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(90deg, #c85f86, #e9a0b8);
+    width: 0%;
+    transition: width .3s;
+}
+
+.tag {
+    font: 700 12px 'Manrope', sans-serif;
+    letter-spacing: 2px;
+    color: var(--rose);
+    text-transform: uppercase;
+}
+
+.riddle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4.7vw, 31px);
+    line-height: 1.5;
+    margin: 20px 0 25px;
+    color: var(--ink);
+}
+
+.answer {
+    max-width: 470px;
+}
+
+.letter {
+    display: none;
+    text-align: left;
+    background: linear-gradient(145deg, #fff9fb, #fff0f5);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 23px;
+    margin-top: 24px;
+    line-height: 1.9;
+    font-size: 16px;
+    white-space: pre-line;
+    animation: appear .5s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter .salute {
+    text-align: center;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.gift {
+    font: 700 12px 'Manrope', sans-serif;
+    color: var(--rose);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.next {
+    display: none;
+}
+
+.next.show {
+    display: inline-block;
+}
+
+.final {
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    font: 12px 'Manrope', sans-serif;
+    color: #ad8797;
+    margin: 18px;
+}
+
+/* LLUVIA DE PETALOS ROSAS */
+
+#petal-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.petal {
+    position: absolute;
+    top: -34px;
+
+    width: 13px;
+    height: 20px;
+
+    border-radius: 90% 10% 80% 20%;
+
+    background: linear-gradient(
+        145deg,
+        #ffd4e2,
+        #e88eae 65%,
+        #cf638b
+    );
+
+    opacity: .92;
+
+    box-shadow: 0 2px 5px #b94f7520;
+
+    animation:
+        petal-fall var(--duration, 2.4s)
+        ease-in forwards;
+
+    transform: rotate(var(--rotation, 0deg));
+}
+
+@keyframes petal-fall {
+
+    0% {
+        transform:
+            translate3d(0, 0, 0)
+            rotate(var(--rotation, 0deg));
+        opacity: 0;
+    }
+
+    12% {
+        opacity: .95;
+    }
+
+    55% {
+        transform:
+            translate3d(var(--drift, 35px), 55vh, 0)
+            rotate(220deg);
+    }
+
+    100% {
+        transform:
+            translate3d(calc(var(--drift, 35px) * -0.5), 110vh, 0)
+            rotate(520deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px;
+    }
+
+    .panel {
+        padding: 24px 18px;
+    }
+
+    .letter {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Capa donde aparecen los pétalos -->
+<div id="petal-layer" aria-hidden="true"></div>
+
+<main>
+
+<header class="top">
+    <div class="eyebrow">Una pequeña aventura hecha para ti</div>
+
+    <h1>Una sorpresa para ti ♡</h1>
+
+    <div class="sub">
+        Cada pista guarda un detalle y unas palabritas
+        de alguien que te quiere muchísimo.
+    </div>
+</header>
+
+<!-- ACCESO -->
+
+<section class="panel" id="login">
+
+    <div class="heart">♡</div>
+
+    <h2>Antes de comenzar…</h2>
+
+    <p class="muted">
+        Esta sorpresa es solo para ti.
+        Ingresa la contraseña para descubrir
+        lo que preparé.
+    </p>
+
+    <input
+        id="password"
+        type="password"
+        inputmode="numeric"
+        placeholder="Tu contraseña"
+        autocomplete="off"
+    >
+
+    <br>
+
+    <button id="enter">
+        Entrar a mi sorpresa
+    </button>
+
+    <div class="error" id="loginError"></div>
+
+</section>
+
+<!-- CUENTA REGRESIVA -->
+
+<section class="panel hidden" id="waiting">
+
+    <div class="heart">♡</div>
+
+    <h2>La sorpresa está casi lista</h2>
+
+    <p class="muted">
+        Ya tienes la llave.
+        Ahora toca esperar un poquito
+        para comenzar nuestra aventura.
+    </p>
+
+    <div class="count" id="countdown">--:--:--</div>
+
+    <div class="date">
+        La aventura comienza el
+        27 de diciembre de 2026 a las 7:30 a. m.
+    </div>
+
+    <p class="muted">
+        Mientras tanto, guarda esa emoción tan bonita. ♡
+    </p>
+
+    <button class="secondary" id="back">
+        Volver
+    </button>
+
+</section>
+
+<!-- ADIVINANZAS -->
+
+<section class="panel hidden" id="game">
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="tag" id="number"></div>
+
+    <div class="heart">✿</div>
+
+    <h2 id="heading">Una adivinanza para ti</h2>
+
+    <div class="riddle" id="riddle"></div>
+
+    <input
+        class="answer"
+        id="guess"
+        type="text"
+        placeholder="¿Qué crees que es?"
+        autocomplete="off"
+    >
+
+    <br>
+
+    <button id="check">Adivinar</button>
+
+    <div class="error" id="guessError"></div>
+
+    <div class="letter" id="letter">
+
+        <div class="gift" id="giftName"></div>
+
+        <div class="salute">
+            Unas palabritas para ti ♡
+        </div>
+
+        <div id="letterText"></div>
+
+    </div>
+
+    <button class="next" id="next">
+        Siguiente regalo ♡
+    </button>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="panel hidden" id="finish">
+
+    <div class="heart">♡</div>
+
+    <h2>¡Llegaste al final de esta sorpresa!</h2>
+
+    <div class="final">
+Espero que cada uno de estos detallitos te haya sacado una sonrisa. Los elegí pensando en ti, en lo que eres, en lo que compartimos y en todos los momentos bonitos que todavía nos esperan.
+
+Gracias por ser mi niña, mi compañera y esa persona que hace que mis días sean más especiales. No necesito una fecha especial para recordarte cuánto te quiero; cualquier día contigo se vuelve especial.
+
+Te amo, mi amor. Que nunca nos falten motivos para seguir creando recuerdos juntos. ♡
+    </div>
+
+    <div class="heart" style="margin-top:18px">
+        🌸
+    </div>
+
+</section>
+
+<footer>
+    Hecho con mucho amor, especialmente para ti ♡
+</footer>
+
+</main>
+
+<script>
+
+// ========================================
+// CONFIGURACION DE FECHA Y CONTRASEÑAS
+// ========================================
+
+const startAt = new Date(
+    "2026-12-27T07:30:00-05:00"
+).getTime();
+
+
+// ========================================
+// ADIVINANZAS Y CARTAS
+// ========================================
+
+const riddles = [
+
+{
+name: "Cargador portátil",
+keys: ["cargador", "powerbank", "bateria", "batería"],
+q: "Cuando sales de casa, a veces tu celular o tus audífonos necesitan un poquito de energía. No soy un enchufe ni necesito estar pegado a la pared para ayudarte. Puedo acompañarte en el camino y salvarte cuando la batería está por rendirse. ¿Qué soy?",
+letter: "Para que cargues tus audifonos y/o celular y no te estes estresando en que se te olvido cargarlo en el camino mi niña, así tendrás bateria todo el tiempo. Ahora solo no te olvides de cargar el powerbank 🥲"
+},
+
+{
+name: "Perfume",
+keys: ["perfume", "fragancia", "colonia"],
+q: "No se puede abrazar ni guardar en una foto, pero puedo acompañarte durante el día. Con solo unas gotitas dejo una huellita que los demás pueden recordar. ¿Qué soy?",
+letter: "Tu siempre estas oliendo muy rico y eso lo tuve claro desde el primer momento en que te vi, ojala te guste este perfume que escogi pensando en ti mi amor ♥"
+},
+
+{
+name: "Llavero",
+keys: ["llavero", "llaves", "llave"],
+q: "Soy pequeño y puedo acompañarte a todas partes. Cuido algo que abre puertas y, aunque todavía no tenemos una puerta de nuestra casita, me hace ilusión pensar en ese día. ¿Qué soy?",
+letter: "Aún no vivimos juntos, pero con esto quiero decir que enserio quiero eso. Tener una casita en donde podemos llegar a ver peliculas, cocinar, hacer postres y descansar 😴"
+},
+
+{
+name: "Libro de psicología",
+keys: ["libro", "psicologia", "psicología"],
+q: "Entre mis páginas hay ideas, emociones, pensamientos y formas de comprender a las personas. No doy consejos por mi cuenta, pero puedo ayudarte a aprender a escuchar y entender mejor. ¿Qué soy?",
+letter: "Este regalo es para mi estrellita psicologá que no hay duda en que serás muy buena en tu carrera por las palabras adecuadas que tienes para poder decir las cosas. Eres muy importante para mi vida y también lo serás para el resto de personas que ayudes cuando ya seas toda una psicologa sin importar en la rama en que te especialises serás de mucha ayuda."
+},
+
+{
+name: "Labial",
+keys: ["labial", "pintalabios", "barra de labios"],
+q: "Puedo tener distintos tonos y voy contigo cuando quieres darle un toque especial a tu sonrisa. Antes hacías mezclas en tu manito; ahora puedes tener tu color listo. ¿Qué soy?",
+letter: "Cuando empezamos a salir recuerdo que siempre hacias tus mezclas en tu manito mi amor y por eso ya tiene un labial en donde no tienes que hacer las mezclas 😌 Solo espero que te guste el color, porque me dijiste uno, pero se agotó y encontre el más parecido ... o es lo que me dijeron. 💄"
+},
+
+{
+name: "Pato cerdo de peluche",
+keys: ["pato", "cerdo", "pato cerdo", "peluche"],
+q: "Soy una combinación muy particular: tengo algo de pato y algo de cerdito. Soy suave, abrazable y seguro te recordaré a aquel día en que unos animalitos llamaron mucho tu atención. ¿Quién soy?",
+letter: "Este regalo es para mi niña que cuando fuimos por primera vez a un parque muy conocido empezaste a seguir a estos animales. Ese día pude ver lo bonita y tierna que eres mi niña hermosa y no te olvides ... Yo enamorado, sí, tú enamorada <3"
+},
+
+{
+name: "Oso de Masha",
+keys: ["oso", "masha", "oso de masha"],
+q: "Soy grande, peludito y conocido por tener mucha paciencia con una pequeña muy traviesa. En una historia famosa, una niña suele hablarme y hacerme preguntas sobre los peces. ¿Quién soy?",
+letter: `Otro regalo más para mi niña bonita para que me sienta cerca y puedas preguntar:
+
+“¡Oso, pesqué un pez! ¿Y tú pescaste un pez?”
+
+“¿Cuándo puedo pescar un pez?”
+
+“¿Por qué no puedo pescar un pez?”
+
+“¿Qué pez puedo pescar?”
+
+“¿Cómo puedo pescar un pez?”`
+},
+
+{
+name: "Calendario 2027",
+keys: ["calendario", "agenda", "almanaque"],
+q: "Tengo doce partes principales, muchos cuadritos y números que te ayudan a organizar tus días. Puedo recordarte fechas especiales y acompañarte durante todo un año. ¿Qué soy?",
+letter: "Para que apuntes y recuerdes los dias importantes y especiales de este año 2027 y lo mejor es que es de tu color favorito 📘"
+},
+
+{
+name: "Margaritas de limpiapipas con nuestras fotos",
+keys: ["margaritas", "flores", "flor", "limpiapipas", "fotos", "margarita"],
+q: "No necesito agua ni sol para seguir bonita. Estoy hecha a mano, tengo pétalos delicados y guardo algo muy nuestro: recuerdos que podemos mirar una y otra vez. ¿Qué soy?",
+letter: `Este regalo es para el amor de mi vida, para la niña de mis ojos, mi princesa hermosa, la mujer que me tiene mucha paciencia y me escucha en todo momento.
+
+Quise regalarte flores que no se marchiten, porque así quiero que sean mis sentimientos por ti: que sigan creciendo y acompañándote con el paso del tiempo. Y nuestras fotitos, para que nunca olvidemos todos esos momentos que hacen tan bonita nuestra historia.
+
+Te elegiría una y mil veces, mi amor. 🌼♥`
+}
+
+];
+
+
+// ========================================
+// VARIABLES
+// ========================================
+
+let index = 0;
+let timer = null;
+
+const $ = id => document.getElementById(id);
+
+
+// ========================================
+// NAVEGACION
+// ========================================
+
+function show(id) {
+
+    ["login", "waiting", "game", "finish"].forEach(x => {
+
+        $(x).classList.toggle(
+            "hidden",
+            x !== id
+        );
+
+    });
+
+}
+
+
+// ========================================
+// NORMALIZAR RESPUESTAS
+// ========================================
+
+function norm(s) {
+
+    return s
+        .toLocaleLowerCase("es")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+
+}
+
+
+// ========================================
+// INGRESAR CONTRASEÑA
+// ========================================
+
+function enter() {
+
+    const password = $("password").value.trim();
+
+    if (password === "08052026") {
+
+        clearInterval(timer);
+
+        show("game");
+        render();
+
+        return;
+    }
+
+    if (password === "201719") {
+
+        if (Date.now() >= startAt) {
+
+            show("game");
+            render();
+
+        } else {
+
+            show("waiting");
+
+            countdown();
+
+            timer = setInterval(
+                countdown,
+                1000
+            );
+
+        }
+
+        return;
+    }
+
+    $("loginError").textContent =
+        "Esa contraseña no es correcta. Inténtalo otra vez, mi amor. ♡";
+
+}
+
+
+// ========================================
+// CUENTA REGRESIVA
+// ========================================
+
+function countdown() {
+
+    let d = startAt - Date.now();
+
+    if (d <= 0) {
+
+        clearInterval(timer);
+
+        show("game");
+        render();
+
+        return;
+    }
+
+    const days = Math.floor(d / 86400000);
+
+    d %= 86400000;
+
+    const h = Math.floor(d / 3600000);
+
+    d %= 3600000;
+
+    const m = Math.floor(d / 60000);
+
+    const s = Math.floor((d % 60000) / 1000);
+
+    $("countdown").textContent =
+        (days ? days + "d " : "") +
+        [h, m, s]
+            .map(v => String(v).padStart(2, "0"))
+            .join(":");
+
+}
+
+
+// ========================================
+// MOSTRAR ADIVINANZA
+// ========================================
+
+function render() {
+
+    if (index >= riddles.length) {
+
+        show("finish");
+
+        return;
+    }
+
+    const r = riddles[index];
+
+    $("number").textContent =
+        `Tu sorpresa · detalle ${index + 1}`;
+
+    $("bar").style.width =
+        `${index / riddles.length * 100}%`;
+
+    $("heading").textContent =
+        "Una adivinanza para ti";
+
+    $("riddle").textContent = r.q;
+
+    $("guess").value = "";
+
+    $("guess").disabled = false;
+
+    $("check").disabled = false;
+
+    $("guessError").textContent = "";
+
+    $("letter").classList.remove("show");
+
+    $("next").classList.remove("show");
+
+    $("check").classList.remove("hidden");
+
+    $("guess").classList.remove("hidden");
+
+}
+
+
+// ========================================
+// COMPROBAR RESPUESTA
+// ========================================
+
+function check() {
+
+    const answer = norm($("guess").value);
+
+    if (!answer) {
+
+        $("guessError").textContent =
+            "Escribe tu respuesta primero, mi niña. ♡";
+
+        return;
+    }
+
+    const r = riddles[index];
+
+    const correct = r.keys.some(k => {
+
+        return answer.includes(norm(k)) ||
+               norm(k).includes(answer);
+
+    });
+
+    if (!correct) {
+
+        $("guessError").textContent =
+            "¡Casi! Piensa un poquito más, tú puedes. ♡";
+
+        return;
+    }
+
+    $("guessError").textContent =
+        "¡Lo adivinaste! ♡";
+
+    $("giftName").textContent =
+        `Detalle ${index + 1}: ${r.name}`;
+
+    $("letterText").textContent = r.letter;
+
+    $("letter").classList.add("show");
+
+    $("guess").disabled = true;
+
+    $("check").classList.add("hidden");
+
+    $("next").classList.add("show");
+
+}
+
+
+// ========================================
+// SIGUIENTE REGALO
+// ========================================
+
+$("next").addEventListener("click", () => {
+
+    index++;
+
+    if (index === riddles.length) {
+
+        $("bar").style.width = "100%";
+
+        show("finish");
+
+    } else {
+
+        render();
+
+    }
+
+});
+
+
+// ========================================
+// EVENTOS DE LA PAGINA
+// ========================================
+
+$("enter").addEventListener("click", enter);
+
+$("password").addEventListener("keydown", e => {
+
+    if (e.key === "Enter") enter();
+
+});
+
+$("back").addEventListener("click", () => {
+
+    clearInterval(timer);
+
+    show("login");
+
+});
+
+$("check").addEventListener("click", check);
+
+$("guess").addEventListener("keydown", e => {
+
+    if (e.key === "Enter") check();
+
+});
+
+
+// ========================================
+// PETALOS ROSAS AL PRESIONAR
+// ========================================
+
+const petalLayer = $("petal-layer");
+
+let lastPetalBurst = 0;
+
+document.addEventListener("pointerdown", event => {
+
+    const now = Date.now();
+
+    // Limitar la frecuencia para evitar sobrecarga.
+    if (now - lastPetalBurst < 110) return;
+
+    lastPetalBurst = now;
+
+    const amount = 7;
+
+    for (let i = 0; i < amount; i++) {
+
+        const petal = document.createElement("span");
+
+        petal.className = "petal";
+
+        // Lugar donde nacen los pétalos.
+        petal.style.left =
+            `${event.clientX + (Math.random() - 0.5) * 110}px`;
+
+        // Desplazamiento lateral.
+        petal.style.setProperty(
+            "--drift",
+            `${Math.round((Math.random() - 0.5) * 150)}px`
+        );
+
+        // Rotación aleatoria.
+        petal.style.setProperty(
+            "--rotation",
+            `${Math.round(Math.random() * 360)}deg`
+        );
+
+        // Duración de la caída.
+        petal.style.setProperty(
+            "--duration",
+            `${(2.1 + Math.random() * 1.7).toFixed(2)}s`
+        );
+
+        petal.style.animationDelay =
+            `${Math.random() * 180}ms`;
+
+        petalLayer.appendChild(petal);
+
+        // Limpiar elemento cuando termina.
+        petal.addEventListener("animationend", () => {
+
+            petal.remove();
+
+        }, { once: true });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
